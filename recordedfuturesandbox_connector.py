@@ -72,11 +72,15 @@ class TriageConnector(BaseConnector):
             # retrieve container id for submission user_tag
             container = self.get_container_info(container_id=None)
             if not container:
-                return action_result.set_status(phantom.APP_ERROR, "Unable to obtain container details")
+                return action_result.set_status(
+                    phantom.APP_ERROR, "Unable to obtain container details"
+                )
             container_id = str(container[1]["id"])
         except Exception as e:
             self._error(e)
-            return action_result.set_status(phantom.APP_ERROR, "Error obtaining container id", str(e))
+            return action_result.set_status(
+                phantom.APP_ERROR, "Error obtaining container id", str(e)
+            )
 
         # create user_tags array
         user_tags = [f"id:{container_id}", "source:splunksoar"]
@@ -101,7 +105,9 @@ class TriageConnector(BaseConnector):
             return action_result.set_status(phantom.APP_ERROR, "Error opening file", str(e))
 
         try:
-            analysis_id = self._api.analyze(payload, file_name, user_tags, timeout, profile, password)
+            analysis_id = self._api.analyze(
+                payload, file_name, user_tags, timeout, profile, password
+            )
         except TriageException as e:
             self._error(e)
             return action_result.set_status(phantom.APP_ERROR, str(e))
@@ -130,11 +136,15 @@ class TriageConnector(BaseConnector):
             # retrieve container id for submission user_tag
             container = self.get_container_info(container_id=None)
             if not container:
-                return action_result.set_status(phantom.APP_ERROR, "Unable to obtain container details")
+                return action_result.set_status(
+                    phantom.APP_ERROR, "Unable to obtain container details"
+                )
             container_id = str(container[1]["id"])
         except Exception as e:
             self._error(e)
-            return action_result.set_status(phantom.APP_ERROR, "Error obtaining container id", str(e))
+            return action_result.set_status(
+                phantom.APP_ERROR, "Error obtaining container id", str(e)
+            )
 
         # create user_tags array
         user_tags = [f"id:{container_id}", "source:splunksoar"]
@@ -171,7 +181,9 @@ class TriageConnector(BaseConnector):
         try:
             curr_status = self._api.check(analysis_id)
         except TriageException as e:
-            self.save_progress(f"An error occurred when checking the status of {analysis_id:s}: {e!s:s}")
+            self.save_progress(
+                f"An error occurred when checking the status of {analysis_id:s}: {e!s:s}"
+            )
             return action_result.set_status(phantom.APP_ERROR, e)
 
         if curr_status != "reported":
@@ -220,7 +232,9 @@ class TriageConnector(BaseConnector):
         try:
             curr_status = self._api.check(analysis_id)
         except TriageException as e:
-            self.save_progress(f"An error occurred when checking the status of {analysis_id:s}: {e!s:s}")
+            self.save_progress(
+                f"An error occurred when checking the status of {analysis_id:s}: {e!s:s}"
+            )
             return action_result.set_status(phantom.APP_ERROR, str(e))
 
         self.save_progress(f"Successfully got status of {analysis_id:s}. Returning result.")

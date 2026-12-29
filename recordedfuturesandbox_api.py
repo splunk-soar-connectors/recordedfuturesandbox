@@ -59,12 +59,16 @@ class TriageAPI:
     def request(self, uri, method="GET", params=None, files=None, _json=None):
         url = f"{self.api_url:s}{uri:s}"
 
-        response = requests.request(method, url, params=params, files=files, headers=self.headers, json=_json)
+        response = requests.request(
+            method, url, params=params, files=files, headers=self.headers, json=_json
+        )
 
         try:
             response.raise_for_status()
         except requests.RequestException as e:
-            raise TriageException(f"Recorded Future Sandbox returned an unexpected HTTP status {e!s:s}")
+            raise TriageException(
+                f"Recorded Future Sandbox returned an unexpected HTTP status {e!s:s}"
+            )
         # Try parsing the response as JSON to see if we got a valid object.
         # We remove null byte characters because these can cause issues when
         # being inserted into PostgreSQL by Splunk.
@@ -77,7 +81,11 @@ class TriageAPI:
         # If we got a normal object check whether we didn't receive an error
         # object
         if "error" in data.keys():
-            raise TriageException("Recorded Future Sandbox raised an error: {:s} - {:s}".format(data["error"], data["message"]))
+            raise TriageException(
+                "Recorded Future Sandbox raised an error: {:s} - {:s}".format(
+                    data["error"], data["message"]
+                )
+            )
 
         # Everything is good to go
         return data
@@ -208,7 +216,9 @@ class TriageAPI:
         """
 
         if report_format != "json":
-            raise TriageException("Recorded Future Sandbox api only supports the json report format")
+            raise TriageException(
+                "Recorded Future Sandbox api only supports the json report format"
+            )
 
         encoded_item_id = quote(str(item_id), safe="")
         data = self.request(f"/samples/{encoded_item_id}/summary")
@@ -264,7 +274,9 @@ class TriageAPI:
 
             try:
                 # Try to retrieve each full report
-                triage_report = self.request(f"/samples/{encoded_item_id}/{encoded_task_name}/report_triage.json")
+                triage_report = self.request(
+                    f"/samples/{encoded_item_id}/{encoded_task_name}/report_triage.json"
+                )
                 full_report["tasks"][task_name] = triage_report
             except TriageException:
                 continue
