@@ -5,7 +5,7 @@
     "type": "sandbox",
     "package_name": "phantom_recordedfuturesandbox",
     "main_module": "recordedfuturesandbox_connector.py",
-    "app_version": "1.3.0",
+    "app_version": "1.3.1",
     "product_name": "Recorded Future Sandbox",
     "product_version_regex": ".*",
     "publisher": "Recorded Future",
@@ -1609,5 +1609,5 @@
     "pip313_dependencies": {
         "wheel": []
     },
-    "utctime_updated": "2026-08-07T16:26:15.342232Z"
+    "utctime_updated": "2026-12-31T04:31:56.929327Z"
 }
