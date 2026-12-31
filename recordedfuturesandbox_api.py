@@ -131,7 +131,7 @@ class TriageAPI:
         # Make the request to Triage
         data = self.request("/samples", method="POST", files=files, params=params)
 
-        if "id" in data.keys():
+        if "id" in data:
             return data["id"]
         else:
             raise TriageException("Recorded Future Sandbox returned no ID")
@@ -165,7 +165,7 @@ class TriageAPI:
         # Make the request to Triage
         data = self.request("/samples", method="POST", _json=params)
 
-        if "id" in data.keys():
+        if "id" in data:
             return data["id"]
         else:
             raise TriageException("Recorded Future Sandbox returned no ID")
@@ -183,7 +183,7 @@ class TriageAPI:
         encoded_item_id = quote(str(item_id), safe="")
         data = self.request(f"/samples/{encoded_item_id}/summary")
 
-        if "status" in data.keys():
+        if "status" in data:
             return data["status"]
         else:
             raise TriageException("Recorded Future Sandbox didn't return a status")
