@@ -4,7 +4,7 @@ Publisher: Recorded Future <br>
 Connector Version: 1.3.0 <br>
 Product Vendor: Recorded Future <br>
 Product Name: Recorded Future Sandbox <br>
-Minimum Product Version: 6.1.1
+Minimum Product Version: 7.0.0
 
 App for Recorded Future Sandbox submissions
 

@@ -10,11 +10,11 @@
     "product_version_regex": ".*",
     "publisher": "Recorded Future",
     "license": "Copyright (c) 2022-2026 Recorded Future, Inc.",
-    "min_phantom_version": "6.1.1",
+    "min_phantom_version": "7.0.0",
     "product_vendor": "Recorded Future",
     "logo": "logo_recordedfuturesandbox.svg",
     "logo_dark": "logo_recordedfuturesandbox_dark.svg",
-    "python_version": "3.9, 3.13",
+    "python_version": "3.13",
     "fips_compliant": false,
     "configuration": {
         "server": {
@@ -1606,9 +1606,6 @@
             "versions": "EQ(*)"
         }
     ],
-    "pip39_dependencies": {
-        "wheel": []
-    },
     "pip313_dependencies": {
         "wheel": []
     },
