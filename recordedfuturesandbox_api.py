@@ -1,4 +1,4 @@
-# File: recordedfuturesandbox_api.py
+# This source file is recordedfuturesandbox_api.py.
 #
 # Copyright (c) 2022-2026 Recorded Future, Inc.
 #

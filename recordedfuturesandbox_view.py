@@ -1,4 +1,4 @@
-# File: recordedfuturesandbox_view.py
+# This source file is recordedfuturesandbox_view.py.
 #
 # Copyright (c) 2022-2026 Recorded Future, Inc.
 #

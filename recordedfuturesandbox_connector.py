@@ -1,4 +1,4 @@
-# File: recordedfuturesandbox_connector.py
+# This source file is recordedfuturesandbox_connector.py.
 #
 # Copyright (c) 2022-2026 Recorded Future, Inc.
 #
